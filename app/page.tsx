@@ -1,1160 +1,915 @@
-"use client";
+'use client';
 
-import React, { useState, useEffect } from "react";
-import {
-  Terminal,
-  Code2,
-  Cpu,
-  Rocket,
-  Zap,
-  ShieldCheck,
-  Database,
-  Server,
-  Globe,
-  Mail,
-  ExternalLink,
-  Download,
-  Layers,
-  CheckCircle2,
-  ArrowRight,
-  Sun,
-  Moon,
-  Menu,
-  X,
-  ChevronRight,
-  Activity,
-  Award,
-  GraduationCap,
-  Clock,
-  Sparkles,
-  Sliders,
-  Play,
-  Check,
-  Copy,
-  ArrowUpRight,
-  Video,
-  CpuIcon,
-} from "lucide-react";
+import React, { useState, useEffect } from 'react';
 
-// Custom Brand Icons to avoid lucide version mismatches
-const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    viewBox="0 0 24 24"
-    width="20"
-    height="20"
-    stroke="currentColor"
-    strokeWidth="2"
-    fill="none"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-    <path d="M9 18c-4.51 2-5-2-7-2"></path>
-  </svg>
-);
+// ============================================================================
+// CONFIGURATION: Replace '#' and '/assets/...' with your existing codebase URLs
+// ============================================================================
+const LINKS = {
+  cvDownload: '/Gihad_Mohammed_CV.pdf', // Update with your existing CV path
+  github: 'https://github.com/gihadmohammed33',
+  linkedin: '#', // Replace with your existing LinkedIn URL
+  email: 'gihadmohammed2024@gmail.com',
+  phone: '01111898219',
+};
 
-const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    viewBox="0 0 24 24"
-    width="20"
-    height="20"
-    stroke="currentColor"
-    strokeWidth="2"
-    fill="none"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-    <rect x="2" y="9" width="4" height="12"></rect>
-    <circle cx="4" cy="4" r="2"></circle>
-  </svg>
-);
+const SKILL_CATEGORIES = [
+  {
+    title: 'Backend Development',
+    badge: 'Primary Specialization',
+    primary: true,
+    description:
+      'High-throughput APIs, real-time event architectures, authentication, and scalable service design.',
+    skills: [
+      'Node.js',
+      'NestJS',
+      'Express.js',
+      'TypeScript',
+      'JavaScript',
+      'PHP',
+      'Laravel',
+      'REST APIs',
+      'WebSockets',
+      'WebRTC',
+      'JWT',
+      'RBAC',
+    ],
+  },
+  {
+    title: 'Frontend Development',
+    primary: false,
+    description:
+      'Responsive, accessible, SSR/SSG web interfaces built with modern component architectures.',
+    skills: ['React.js', 'Next.js', 'Angular', 'HTML5', 'CSS3', 'Tailwind CSS'],
+  },
+  {
+    title: 'Databases & Caching',
+    primary: false,
+    description:
+      'Relational schema modeling, query optimization, indexing, and in-memory caching.',
+    skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'],
+  },
+  {
+    title: 'Cloud & DevOps',
+    primary: false,
+    description:
+      'Containerized deployments, serverless cloud runtimes, and automated CI/CD pipelines.',
+    skills: [
+      'AWS',
+      'Google Cloud Platform',
+      'Cloud Run',
+      'Cloud SQL',
+      'Docker',
+      'GitHub Actions',
+      'CI/CD',
+    ],
+  },
+];
 
-export default function App() {
+const EXPERIENCE = [
+  {
+    role: 'Software Engineer',
+    company: 'Eureka Digital',
+    period: 'January 2023 – Present',
+    type: 'Full-Time',
+    highlights: [
+      'Backend development and API integrations',
+      'Node.js backend services',
+      'Database optimization and Redis caching',
+      'Laravel application development',
+      'React frontend development',
+      'AWS and GCP deployments',
+      'AI-assisted engineering workflows',
+    ],
+    stack: ['Node.js', 'React.js', 'Laravel', 'Redis', 'AWS', 'GCP'],
+  },
+  {
+    role: 'Contract Software Engineer',
+    company: 'Xtreme Digital',
+    period: 'January 2025 – October 2026',
+    type: 'Contract',
+    highlights: [
+      'Node.js backend development and API integrations',
+      'Laravel APIs',
+      'Next.js applications',
+      'Clean Architecture and Repository Pattern',
+      'Client communication and production delivery',
+    ],
+    stack: ['Node.js', 'Next.js', 'Laravel', 'TypeScript', 'Clean Architecture'],
+  },
+  {
+    role: 'Remote Software Engineer',
+    company: 'FleeTour GmbH',
+    period: 'June 2024 – December 2024',
+    type: 'Remote • Berlin, Germany',
+    highlights: [
+      'Node.js and NestJS backend development',
+      'TypeScript and PostgreSQL',
+      'Real-time APIs and WebSockets',
+      'Fleet tracking systems',
+      'Authentication and RBAC',
+      'CI/CD and automated testing',
+    ],
+    stack: ['Node.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'WebSockets', 'JWT/RBAC'],
+  },
+  {
+    role: 'Freelance Software Engineer',
+    company: 'Self-Employed',
+    period: '2022 – Present',
+    type: 'Remote',
+    highlights: [
+      'Full Stack application development',
+      'Node.js backend and API development',
+      'E-commerce and analytics applications',
+      'Deployment and maintenance',
+    ],
+    stack: ['Node.js', 'React.js', 'Next.js', 'PostgreSQL', 'MySQL'],
+  },
+];
+
+const PROJECTS = [
+  {
+    title: 'Reeka AI',
+    category: 'Web & Mobile AI Platform',
+    summary:
+      'Multi-model AI web and mobile application featuring structured AI conversation workflows, side-by-side model comparison, research tools, and document processing.',
+    highlights: [
+      'Multi-model AI web and mobile application',
+      'AI conversation workflows',
+      'Model comparison and research tools',
+      'Document processing',
+      'Published on Google Play and Apple App Store',
+    ],
+    tech: ['Node.js', 'TypeScript', 'Next.js', 'AI Workflows', 'Document Processing'],
+    screenshot: '/projects/reeka-ai.png', // Keep existing asset path
+    links: {
+      live: '#', // Preserve existing URL from your repo
+      googlePlay: '#', // Preserve existing URL from your repo
+      appStore: '#', // Preserve existing URL from your repo
+    },
+  },
+  {
+    title: 'Eureka Meet',
+    category: 'Real-Time Video Conferencing',
+    summary:
+      'Real-time video conferencing platform engineered with low-latency WebRTC integration, supporting both instant rooms and scheduled meetings across web and mobile.',
+    highlights: [
+      'Real-time video conferencing application',
+      'WebRTC integration',
+      'Instant and scheduled meetings',
+      'Published on Google Play and Apple App Store',
+    ],
+    tech: ['Node.js', 'WebRTC', 'WebSockets', 'React.js', 'REST APIs'],
+    screenshot: '/projects/eureka-meet.png', // Keep existing asset path
+    links: {
+      live: '#', // Preserve existing URL from your repo
+      googlePlay: '#', // Preserve existing URL from your repo
+      appStore: '#', // Preserve existing URL from your repo
+    },
+  },
+  {
+    title: 'FleeTour',
+    category: 'Real-Time Fleet Tracking SaaS',
+    summary:
+      'Enterprise fleet telemetry and live GPS tracking platform monitoring 200+ active vehicles over WebSockets with role-based access control and optimized PostgreSQL queries.',
+    highlights: [
+      'Real-time fleet tracking platform',
+      'Node.js, NestJS, Angular, PostgreSQL',
+      'WebSockets, JWT, RBAC',
+      'Tracking for 200+ vehicles',
+      'Backend performance optimization',
+    ],
+    tech: ['Node.js', 'NestJS', 'Angular', 'PostgreSQL', 'WebSockets', 'JWT', 'RBAC'],
+    screenshot: '/projects/fleetour.png', // Keep existing asset path
+    links: {
+      live: '#', // Preserve existing URL from your repo
+    },
+  },
+];
+
+const AI_TOOLS = [
+  {
+    name: 'Claude Code',
+    role: 'Agentic architecture refactoring & multi-file code generation',
+  },
+  {
+    name: 'OpenAI Codex',
+    role: 'Automated test generation & backend logic synthesis',
+  },
+  {
+    name: 'Cursor',
+    role: 'AI-native IDE workflow for rapid full-stack iteration',
+  },
+  {
+    name: 'Windsurf',
+    role: 'Context-aware codebase navigation & debugging',
+  },
+  {
+    name: 'GitHub Copilot',
+    role: 'Inline code completion & PR review acceleration',
+  },
+  {
+    name: 'Gemini CLI',
+    role: 'Terminal-native scripting, log analysis & DevOps automation',
+  },
+  {
+    name: 'OpenCode',
+    role: 'Open-source terminal coding agent workflows',
+  },
+  {
+    name: 'Ollama / Local Models',
+    role: 'Local LLM inference, privacy-first prototyping & RAG testing',
+  },
+];
+
+export default function PortfolioPage() {
+  const [darkMode, setDarkMode] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<any | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const projects = [
-    {
-      id: "reeka-ai",
-      name: "Reeka AI — Enterprise AI Workspace Platform",
-      tagline:
-        "Live private multi-model AI workspace with smart routing, deep research, and token cost analytics.",
-      description:
-        "Architected and deployed Eureka Digital’s live internal enterprise AI workspace (https://reeka.eureka.digital). Combines multi-LLM streaming chat (GPT-4o, Claude 3, Gemini, DeepSeek, Qwen, Mistral), step-by-step deep research workflows, side-by-side model comparison, and secure document parsing.",
-      problemSolved:
-        "Replaced unmonitored external AI tool usage with a secure, private enterprise workspace enforcing server-side API key isolation, domain-restricted authentication (@eureka-digital.co.uk), passkeys, and real-time usage budgets.",
-      tech: [
-        "Next.js 16",
-        "React 18",
-        "TypeScript",
-        "Tailwind CSS",
-        "OpenRouter API",
-        "Supabase (PostgreSQL)",
-        "Phusion Passenger",
-        "WebSockets",
-      ],
-      achievement:
-        "Engineered an intelligent auto-routing engine evaluating latency, token consumption, and per-request cost optimization, providing live visibility into team token analytics and usage savings.",
-      github: "#",
-      demo: "https://reeka.eureka.digital",
-      caseStudy:
-        "Deployed live on cPanel/Phusion Passenger with Supabase PostgreSQL. Features passwordless magic links & WebAuthn Passkeys, multi-tiered role-based access control (Admin, Manager, Member), server-side document handling, and complete audit logging.",
-    },
-    {
-      id: "eureka-meet",
-      name: "Eureka Meet — Enterprise Real-Time Video Platform",
-      tagline:
-        "Live private video conferencing platform replacing corporate Zoom usage with zero-trust governance.",
-      description:
-        "Architected and deployed Eureka Digital’s private WebRTC meeting platform (https://meet.eureka-cdn.com). Enables instant and scheduled video meetings, high-definition screen sharing, WebAuthn passkey auth, and server-enforced duration & participant caps.",
-      problemSolved:
-        "Replaced expensive third-party Zoom subscriptions with an in-house secure WebRTC infrastructure enforcing custom workspace policies, automated cost metering (~$0.002/participant-min), and strict server-side rate limiting.",
-      tech: [
-        "Next.js 16",
-        "React 19",
-        "TypeScript",
-        "Tailwind CSS",
-        "Cloudflare Workers (vinext)",
-        "Cloudflare RealtimeKit",
-        "PostgreSQL",
-        "Drizzle ORM",
-        "Better Auth",
-      ],
-      achievement:
-        "Engineered edge serverless video orchestration on Cloudflare Workers, processing real-time WebRTC media streams and Webhook telemetry for precision usage auditing and zero-latency session initialization.",
-      github: "#",
-      demo: "https://meet.eureka-cdn.com",
-      caseStudy:
-        "Built using Next.js 16, React 19, and Drizzle ORM running serverless on Cloudflare Workers. Features passwordless magic links and WebAuthn passkey authentication via Better Auth, workspace-isolated PostgreSQL schemas, RealtimeKit Webhook event metering, and continuous deployment via GitHub Actions.",
-    },
-    {
-      id: "prime-health",
-      name: "Prime Health UAE — Healthcare & Insurance Portal",
-      tagline:
-        "High-availability medical services and healthcare management platform in the UAE.",
-      description:
-        "Engineered and optimized core backend services and interactive frontend interfaces for Prime Health UAE (https://www.primehealth.ae/). Implemented seamless appointment scheduling, medical network directories, and secure patient inquiry portals.",
-      problemSolved:
-        "Reduced database query load across heavy traffic periods and secured sensitive medical workflows under strict regional data protection guidelines.",
-      tech: [
-        "Laravel",
-        "React.js",
-        "PostgreSQL",
-        "RESTful APIs",
-        "Redis",
-        "AWS S3/RDS",
-      ],
-      achievement:
-        "Cut database query volume by 60% and optimized API response times by 40% through intelligent query indexing, eager loading, and Redis caching layers.",
-      github: "#",
-      demo: "https://www.primehealth.ae/",
-      caseStudy:
-        "Designed with clean service-layer architecture and modular component separation to maintain high availability for UAE healthcare services.",
-    },
-    {
-      id: "novo-nordisk",
-      name: "Novo Nordisk Global — Enterprise Healthcare Ecosystem",
-      tagline:
-        "Global pharmaceutical web ecosystem and multi-region product information portals.",
-      description:
-        "Contributed to high-performance client portal initiatives and enterprise web platforms for Novo Nordisk (https://www.novonordisk.com/). Developed SEO-optimized, highly accessible SSR web interfaces with international multi-language routing.",
-      problemSolved:
-        "Addressed asset loading bottlenecks and complex content delivery across regional markets while adhering to strict pharmaceutical web compliance standards.",
-      tech: [
-        "Next.js (SSR/SSG)",
-        "React.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Docker",
-        "AWS CloudFront",
-      ],
-      achievement:
-        "Elevated mobile and desktop Lighthouse performance scores from ~50 to 90+, ensuring sub-second page loads and zero critical security vulnerabilities.",
-      github: "#",
-      demo: "https://www.novonordisk.com/",
-      caseStudy:
-        "Utilized Server-Side Rendering (SSR) and automated CI/CD pipelines to deliver ultra-fast, accessible, and compliant healthcare information portals across global audiences.",
-    },
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [darkMode]);
+
+  const navItems = [
+    { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'AI Engineering', href: '#ai-engineering' },
+    { label: 'Education', href: '#education' },
+    { label: 'Contact', href: '#contact' },
   ];
 
-  const techStack = {
-    languages: ["PHP", "JavaScript", "TypeScript", "SQL", "Dart", "C/C++"],
-    backend: [
-      "Laravel",
-      "Node.js",
-      "NestJS",
-      "Express.js",
-      "REST APIs",
-      "WebSockets",
-      "JWT",
-      "OAuth 2.0",
-      "RBAC",
-    ],
-    frontend: [
-      "React.js",
-      "Next.js",
-      "Angular",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-    ],
-    databases: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
-    cloudDevOps: [
-      "AWS (EC2, S3, RDS, CloudFront)",
-      "GCP (Cloud Run, Cloud SQL, Cloud Storage)",
-      "Cloudflare",
-      "Docker",
-      "GitHub Actions",
-      "CI/CD",
-    ],
-    engineering: [
-      "Clean Architecture",
-      "Design Patterns",
-      "Database Optimization",
-      "Automated Testing (80%+ Coverage)",
-      "Code Reviews",
-    ],
-  };
-
-  const copyEmailToClipboard = () => {
-    navigator.clipboard.writeText("gihadmohammed2024@gmail.com");
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
-  };
-
   return (
-    <div className="min-h-screen bg-[#07090e] text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 antialiased relative overflow-x-hidden">
-      {/* Background Ambience Glows */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[128px] pointer-events-none"></div>
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[128px] pointer-events-none"></div>
-
-      {/* NAVBAR */}
-      <nav className="sticky top-0 z-50 backdrop-blur-xl bg-[#07090e]/80 border-b border-slate-800/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-mono font-bold text-lg group-hover:border-cyan-400 transition-colors shadow-lg shadow-cyan-500/10">
-              GM
-            </div>
-            <div>
-              <span className="font-bold text-lg tracking-tight text-white block group-hover:text-cyan-400 transition-colors">
-                Gihad Mohammed
-              </span>
-              <span className="text-xs text-slate-400 font-mono tracking-wide block">
-                Full Stack Software Engineer
-              </span>
-            </div>
+    <div className="min-h-screen flex flex-col">
+      {/* =====================================================================
+          STICKY NAVIGATION BAR
+      ===================================================================== */}
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/90 dark:bg-[#0B0F19]/90 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+          <a
+            href="#"
+            className="font-mono text-sm font-semibold tracking-tight text-slate-900 dark:text-white flex items-center gap-2"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span>gihad.dev</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-            <a
-              href="#projects"
-              className="hover:text-cyan-400 transition-colors"
-            >
-              Projects
-            </a>
-            <a
-              href="#experience"
-              className="hover:text-cyan-400 transition-colors"
-            >
-              Experience
-            </a>
-            <a href="#skills" className="hover:text-cyan-400 transition-colors">
-              Skills
-            </a>
-            <a
-              href="#education"
-              className="hover:text-cyan-400 transition-colors"
-            >
-              Education & Awards
-            </a>
-            <a
-              href="#contact"
-              className="hover:text-cyan-400 transition-colors"
-            >
-              Contact
-            </a>
-          </div>
+          {/* Desktop Nav */}
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm font-medium text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <a
-              href="/Gihad Mohammed AI Full Stack CV.pdf"
-              download="Gihad_Mohammed_Full_Stack_CV.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/20"
-            >
-              <Download className="w-4 h-4" />
-              Download CV
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-3">
+          <div className="flex items-center gap-3">
+            {/* Theme Toggle */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+              type="button"
+              onClick={() => setDarkMode(!darkMode)}
+              aria-label="Toggle color theme"
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
             >
-              {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
+              {darkMode ? (
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                  />
+                </svg>
               ) : (
-                <Menu className="w-6 h-6" />
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                  />
+                </svg>
               )}
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle navigation menu"
+              className="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {mobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
             </button>
           </div>
         </div>
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-20 left-0 w-full bg-[#0b0f17] border-b border-slate-800 p-6 flex flex-col gap-4 backdrop-blur-2xl shadow-2xl">
-            <a
-              href="#projects"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-cyan-400 font-medium"
-            >
-              Projects
-            </a>
-            <a
-              href="#experience"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-cyan-400 font-medium"
-            >
-              Experience
-            </a>
-            <a
-              href="#skills"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-cyan-400 font-medium"
-            >
-              Skills
-            </a>
-            <a
-              href="#education"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-cyan-400 font-medium"
-            >
-              Education & Awards
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-cyan-400 font-medium"
-            >
-              Contact
-            </a>
-            <a
-              href="/Gihad Mohammed AI Full Stack CV.pdf"
-              download="Gihad_Mohammed_Full_Stack_CV.pdf"
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cyan-500 text-slate-950 font-semibold"
-            >
-              <Download className="w-4 h-4" /> Download CV
-            </a>
-          </div>
+          <nav className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B0F19] px-6 py-4 flex flex-col gap-3">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-medium text-slate-700 dark:text-slate-300 py-1"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         )}
-      </nav>
+      </header>
 
-      {/* HERO SECTION */}
-      <section className="relative pt-24 pb-32 overflow-hidden border-b border-slate-900/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-mono mb-8 backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            Available for Software Engineering Roles (Remote & On-site)
-          </div>
+      <main className="flex-1">
+        {/* ===================================================================
+            1. HERO SECTION
+        =================================================================== */}
+        <section className="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-8 space-y-6">
+              {/* Positioning Pillars */}
+              <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs uppercase tracking-wider">
+                <span className="px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+                  FULL STACK SOFTWARE ENGINEER
+                </span>
+                <span className="px-3 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-slate-700/60">
+                  3+ YEARS EXPERIENCE
+                </span>
+                <span className="px-3 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-slate-700/60">
+                  NODE.JS BACKEND SPECIALIZATION
+                </span>
+              </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-                Full Stack <br />
-                <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
-                  Software Engineer
-                </span>{" "}
-                <br />& Backend Architect
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
+                Gihad Mohammed
               </h1>
 
-              <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mb-10 leading-relaxed font-normal">
-                Full Stack Software Engineer with 3+ years of experience
-                building high-availability production web applications for
-                clients across the Middle East and Europe. 3x ICPC qualifier and
-                top-10 CS graduate (GPA 3.93/4.0).
+              <p className="text-xl sm:text-2xl font-medium text-slate-700 dark:text-slate-300">
+                Full Stack Software Engineer architecting scalable{' '}
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                  Node.js &amp; TypeScript
+                </span>{' '}
+                backends and modern web applications.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 mb-12">
+              <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+                Designing reliable REST &amp; real-time WebSocket/WebRTC APIs, optimizing relational databases, and shipping production software across React, Next.js, AWS, and Google Cloud.
+              </p>
+
+              {/* Primary & Secondary Action Buttons */}
+              <div className="pt-3 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#projects"
-                  className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold flex items-center gap-2 transition-all shadow-xl shadow-cyan-500/20"
+                  className="px-5 py-2.5 rounded-lg bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold text-sm hover:opacity-90 transition-opacity"
                 >
                   View Projects
-                  <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="/Gihad Mohammed AI Full Stack CV.pdf"
-                  download="Gihad_Mohammed_Full_Stack_CV.pdf"
-                  className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-medium flex items-center gap-2 transition-all"
+                  href={LINKS.cvDownload}
+                  download
+                  className="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium text-sm hover:border-slate-400 dark:hover:border-slate-500 transition-colors"
                 >
-                  <Download className="w-4 h-4" />
                   Download CV
                 </a>
-              </div>
-
-              <div className="flex items-center gap-6 text-slate-400 pt-6 border-t border-slate-800/60">
-                <span className="text-xs uppercase tracking-wider font-mono text-slate-500">
-                  Connect:
-                </span>
                 <a
-                  href="https://github.com/gihadmohammed"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm"
+                  href="#contact"
+                  className="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium text-sm hover:border-slate-400 dark:hover:border-slate-500 transition-colors"
                 >
-                  <GithubIcon className="w-4 h-4" /> GitHub
+                  Contact Me
                 </a>
                 <a
-                  href="https://linkedin.com/in/gihadmohammed"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm"
-                >
-                  <LinkedinIcon className="w-4 h-4" /> LinkedIn
-                </a>
-                <a
-                  href="mailto:gihadmohammed2024@gmail.com"
-                  className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 text-sm"
-                >
-                  <Mail className="w-4 h-4" /> Email
-                </a>
-              </div>
-            </div>
-
-            {/* Interactive Terminal Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#0b0f17] border border-slate-800 shadow-2xl overflow-hidden shadow-cyan-500/5">
-                <div className="bg-[#0f1523] px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
-                    <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
-                    <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-                  </div>
-                  <div className="text-xs font-mono text-slate-400">
-                    gihad@production-env:~
-                  </div>
-                  <Terminal className="w-4 h-4 text-slate-500" />
-                </div>
-
-                <div className="p-6 font-mono text-xs sm:text-sm text-slate-300 space-y-4">
-                  <div className="text-cyan-400 font-semibold">
-                    $ npx engineer --profile gihad-mohammed
-                  </div>
-                  <div className="text-slate-400 pl-2 border-l-2 border-cyan-500/30 space-y-1">
-                    <div>
-                      <span className="text-slate-500">&gt;</span> Role: Full
-                      Stack Software Engineer
-                    </div>
-                    <div>
-                      <span className="text-slate-500">&gt;</span> Core Stack:
-                      Laravel, Node.js, Next.js, Angular
-                    </div>
-                    <div>
-                      <span className="text-slate-500">&gt;</span> Cloud/DevOps:
-                      AWS, GCP, Docker, GitHub Actions
-                    </div>
-                    <div>
-                      <span className="text-slate-500">&gt;</span> Honors: 3x
-                      ICPC Qualifier, Top 10 CS (3.93 GPA)
-                    </div>
-                  </div>
-                  <div className="pt-2 text-emerald-400 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4" /> Status: Ready for
-                    high-impact production roles
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* QUICK STATS */}
-      <section className="py-12 bg-[#090d14] border-b border-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
-            <div className="p-4 rounded-xl bg-[#0b0f17] border border-slate-800/80 shadow-sm">
-              <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">
-                3+ Years
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-medium">
-                Experience
-              </div>
-            </div>
-            <div className="p-4 rounded-xl bg-[#0b0f17] border border-slate-800/80 shadow-sm">
-              <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">
-                4+ Live
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-medium">
-                Enterprise Apps
-              </div>
-            </div>
-            <div className="p-4 rounded-xl bg-[#0b0f17] border border-slate-800/80 shadow-sm">
-              <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">
-                200+
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-medium">
-                Active Fleet Units
-              </div>
-            </div>
-            <div className="p-4 rounded-xl bg-[#0b0f17] border border-slate-800/80 shadow-sm">
-              <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">
-                80%+
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-medium">
-                Test Coverage
-              </div>
-            </div>
-            <div className="col-span-2 md:col-span-1 p-4 rounded-xl bg-[#0b0f17] border border-slate-800/80 shadow-sm">
-              <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">
-                3× ICPC
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-medium">
-                Qualifier
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SELECTED PROJECTS */}
-      <section
-        id="projects"
-        className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">
-            Portfolio Showcase
-          </h2>
-          <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Selected Production Projects
-          </h3>
-          <p className="text-slate-400 mt-4">
-            Real-world enterprise systems engineered with robust backend
-            architectures, clean code patterns, and measurable performance
-            results.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((proj) => (
-            <div
-              key={proj.id}
-              className="rounded-2xl bg-[#0b0f17] border border-slate-800/80 p-8 flex flex-col justify-between hover:border-cyan-500/40 transition-all shadow-xl group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono text-cyan-400 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20">
-                    Live Enterprise System
-                  </span>
-                  <div className="flex items-center gap-3">
-                    {proj.github !== "#" && (
-                      <a
-                        href={proj.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-slate-400 hover:text-white transition-colors"
-                      >
-                        <GithubIcon className="w-5 h-5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                <h4 className="text-2xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                  {proj.name}
-                </h4>
-                <p className="text-sm font-medium text-cyan-200/80 mb-4">
-                  {proj.tagline}
-                </p>
-                <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-                  {proj.description}
-                </p>
-
-                <div className="p-4 rounded-xl bg-[#07090e] border border-slate-800/60 mb-6">
-                  <div className="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-1">
-                    Key Engineering Achievement:
-                  </div>
-                  <p className="text-sm text-slate-300">{proj.achievement}</p>
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {proj.tech.map((t, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 text-xs font-mono border border-slate-800"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-6 border-t border-slate-800/60 flex items-center justify-between">
-                <button
-                  onClick={() => setSelectedProject(proj)}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
-                >
-                  View Case Study <ArrowUpRight className="w-4 h-4" />
-                </button>
-
-                {/* Direct Live Website Button */}
-                {proj.demo && proj.demo !== "#" ? (
-                  <a
-                    href={proj.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 hover:text-white text-xs font-mono font-medium transition-all"
-                  >
-                    <Globe className="w-3.5 h-3.5 text-cyan-400" />
-                    Live Website
-                    <ExternalLink className="w-3 h-3 ml-0.5" />
-                  </a>
-                ) : (
-                  <div className="flex items-center gap-3 text-xs text-slate-500 font-mono">
-                    <span>[Enterprise Private App]</span>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* EXPERIENCE SECTION */}
-      <section
-        id="experience"
-        className="py-24 bg-[#090d14]/50 border-t border-b border-slate-900"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">
-              Career History
-            </h2>
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Professional Experience
-            </h3>
-            <p className="text-slate-400 mt-4">
-              Proven track record of building production systems and
-              collaborating across international teams.
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-8">
-            {/* Eureka Digital */}
-            <div className="p-8 rounded-2xl bg-[#0b0f17] border border-slate-800/80 shadow-lg">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                <div>
-                  <h4 className="text-xl font-bold text-white">
-                    Software Engineer
-                  </h4>
-                  <div className="text-cyan-400 font-medium">
-                    Eureka Digital
-                  </div>
-                </div>
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 w-fit">
-                  Cairo, Egypt | Jan 2023 – Present
-                </span>
-              </div>
-              <ul className="space-y-2 text-slate-300 text-sm list-disc pl-5">
-                <li>
-                  Cut API response times by 40% and database query volume by 60%
-                  through query tuning, eager loading, Redis caching, and
-                  indexing.
-                </li>
-                <li>
-                  Built React interfaces from Figma designs; raised Lighthouse
-                  scores from ~50 to 85+ and reduced page load time by 25%.
-                </li>
-                <li>
-                  Deployed and maintained production services on AWS (EC2, S3,
-                  RDS, CloudFront) and GCP (Cloud Run, Cloud SQL, Cloud
-                  Storage).
-                </li>
-                <li>
-                  Introduced code review standards and AI-assisted development
-                  tools, contributing to a 20% increase in team delivery
-                  throughput.
-                </li>
-                <li>
-                  Wrote reusable, testable Laravel backend components using
-                  clean architecture and service-layer separation.
-                </li>
-              </ul>
-            </div>
-
-            {/* Xtreme Digital */}
-            <div className="p-8 rounded-2xl bg-[#0b0f17] border border-slate-800/80 shadow-lg">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                <div>
-                  <h4 className="text-xl font-bold text-white">
-                    Contract Software Engineer
-                  </h4>
-                  <div className="text-cyan-400 font-medium">
-                    Xtreme Digital
-                  </div>
-                </div>
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 w-fit">
-                  Cairo, Egypt | Jan 2025 – Present
-                </span>
-              </div>
-              <ul className="space-y-2 text-slate-300 text-sm list-disc pl-5">
-                <li>
-                  Delivered 4 client projects on schedule with Laravel APIs and
-                  Next.js (SSR/SSG): Lighthouse scores above 90 and zero
-                  critical production incidents.
-                </li>
-                <li>
-                  Structured backends with repository pattern and service-layer
-                  separation for long-term maintainability.
-                </li>
-                <li>
-                  Worked directly with clients on requirements and scope,
-                  shipping iterative releases across several projects in
-                  parallel.
-                </li>
-              </ul>
-            </div>
-
-            {/* FleeTour GmbH */}
-            <div className="p-8 rounded-2xl bg-[#0b0f17] border border-slate-800/80 shadow-lg">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                <div>
-                  <h4 className="text-xl font-bold text-white">
-                    Remote Software Engineer
-                  </h4>
-                  <div className="text-cyan-400 font-medium">FleeTour GmbH</div>
-                </div>
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 w-fit">
-                  Berlin, Germany | Jun 2024 – Dec 2024
-                </span>
-              </div>
-              <ul className="space-y-2 text-slate-300 text-sm list-disc pl-5">
-                <li>
-                  Built a real-time fleet tracking platform for 200+ vehicles
-                  with Angular, NestJS, PostgreSQL, WebSockets, JWT, and
-                  role-based access control.
-                </li>
-                <li>
-                  Improved backend throughput by 35% via PostgreSQL query
-                  tuning, connection pooling, and infrastructure right-sizing.
-                </li>
-                <li>
-                  Rebuilt CI/CD with GitHub Actions, cutting deployment time
-                  from 45 minutes to under 5.
-                </li>
-                <li>
-                  Established automated testing with 80%+ coverage, reducing
-                  production incidents by 40%; worked asynchronously with a
-                  remote German team.
-                </li>
-              </ul>
-            </div>
-
-            {/* Freelance */}
-            <div className="p-8 rounded-2xl bg-[#0b0f17] border border-slate-800/80 shadow-lg">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                <div>
-                  <h4 className="text-xl font-bold text-white">
-                    Freelance Software Engineer
-                  </h4>
-                  <div className="text-cyan-400 font-medium">Self-Employed</div>
-                </div>
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 w-fit">
-                  Remote (Middle East & Europe) | 2022 – Present
-                </span>
-              </div>
-              <ul className="space-y-2 text-slate-300 text-sm list-disc pl-5">
-                <li>
-                  Delivered 5+ client applications in e-commerce and analytics,
-                  owning the full lifecycle: requirements, architecture,
-                  development, testing, deployment, and ongoing support.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TECHNICAL SKILLS SECTION */}
-      <section
-        id="skills"
-        className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">
-            Technical Expertise
-          </h2>
-          <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Core Skills & Stack
-          </h3>
-          <p className="text-slate-400 mt-4">
-            Production-grade technologies and software engineering paradigms I
-            use daily.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div className="p-6 rounded-2xl bg-[#0b0f17] border border-slate-800/80 hover:border-cyan-500/40 transition-all">
-            <h4 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Code2 className="w-5 h-5 text-cyan-400" /> Languages
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {techStack.languages.map((t, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 rounded-lg bg-slate-900 text-slate-300 text-xs font-medium border border-slate-800"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-[#0b0f17] border border-slate-800/80 hover:border-cyan-500/40 transition-all">
-            <h4 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Server className="w-5 h-5 text-cyan-400" /> Backend
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {techStack.backend.map((t, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 rounded-lg bg-slate-900 text-slate-300 text-xs font-medium border border-slate-800"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-[#0b0f17] border border-slate-800/80 hover:border-cyan-500/40 transition-all">
-            <h4 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Layers className="w-5 h-5 text-cyan-400" /> Frontend
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {techStack.frontend.map((t, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 rounded-lg bg-slate-900 text-slate-300 text-xs font-medium border border-slate-800"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-[#0b0f17] border border-slate-800/80 hover:border-cyan-500/40 transition-all">
-            <h4 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Database className="w-5 h-5 text-cyan-400" /> Databases
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {techStack.databases.map((t, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 rounded-lg bg-slate-900 text-slate-300 text-xs font-medium border border-slate-800"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-[#0b0f17] border border-slate-800/80 hover:border-cyan-500/40 transition-all">
-            <h4 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Rocket className="w-5 h-5 text-cyan-400" /> Cloud & DevOps
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {techStack.cloudDevOps.map((t, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 rounded-lg bg-slate-900 text-slate-300 text-xs font-medium border border-slate-800"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-[#0b0f17] border border-slate-800/80 hover:border-cyan-500/40 transition-all">
-            <h4 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-cyan-400" /> Engineering
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {techStack.engineering.map((t, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 rounded-lg bg-slate-900 text-slate-300 text-xs font-medium border border-slate-800"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* EDUCATION & ACHIEVEMENTS */}
-      <section
-        id="education"
-        className="py-24 bg-[#090d14]/50 border-t border-b border-slate-900"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">
-              Academic & Honors
-            </h2>
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Education & Achievements
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            <div className="p-8 rounded-2xl bg-[#0b0f17] border border-slate-800/80 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                    <GraduationCap className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold text-white">
-                      Helwan University
-                    </h4>
-                    <p className="text-sm text-cyan-400">
-                      B.Sc. Computer Science & Artificial Intelligence
-                    </p>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4 py-4 border-t border-slate-800/80 mb-6">
-                  <div>
-                    <div className="text-2xl font-extrabold text-white">
-                      3.93 / 4.00
-                    </div>
-                    <div className="text-xs text-slate-400 font-medium">
-                      Cumulative GPA
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-extrabold text-cyan-400">
-                      Top 10
-                    </div>
-                    <div className="text-xs text-slate-400 font-medium">
-                      Class Rank
-                    </div>
-                  </div>
-                </div>
-                <p className="text-sm text-slate-300">
-                  <strong className="text-white block mb-1">
-                    Relevant Coursework:
-                  </strong>
-                  Data Structures & Algorithms, Operating Systems, Database
-                  Systems, Software Engineering, Artificial Intelligence.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-slate-800/80 text-xs font-mono text-slate-400">
-                Cairo, Egypt | Graduated June 2023
-              </div>
-            </div>
-
-            <div className="p-8 rounded-2xl bg-[#0b0f17] border border-slate-800/80 flex flex-col justify-between">
-              <div>
-                <h4 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                  <Award className="w-5 h-5 text-cyan-400" /> Competitive
-                  Programming & Achievements
-                </h4>
-                <div className="space-y-4 text-sm text-slate-300">
-                  <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/60">
-                    <strong className="text-cyan-300 block mb-1">
-                      ICPC Egypt Qualification Round
-                    </strong>
-                    <p className="text-xs text-slate-400">
-                      3x consecutive qualifier (2021-2023). Competed across
-                      national collegiate programming rounds.
-                    </p>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/60">
-                    <strong className="text-cyan-300 block mb-1">
-                      ACPC Girls (Arab Collegiate Contest)
-                    </strong>
-                    <p className="text-xs text-slate-400">
-                      Selected participant representing Helwan University (2021
-                      & 2022).
-                    </p>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/60">
-                    <strong className="text-cyan-300 block mb-1">
-                      ACM Technical Instructor
-                    </strong>
-                    <p className="text-xs text-slate-400">
-                      Taught problem solving and algorithms in C++ to junior CS
-                      students (complexity analysis, data structures,
-                      debugging).
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT / CTA */}
-      <section id="contact" className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(6,182,212,0.08),rgba(255,255,255,0))]"></div>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">
-            Get In Touch
-          </h2>
-          <h3 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
-            Let's Build Something Great
-          </h3>
-          <p className="text-slate-400 max-w-2xl mx-auto mb-10 text-lg">
-            Open to Full Stack Software Engineering opportunities, backend
-            architecture roles, and technical collaborations.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
-            <a
-              href="mailto:gihadmohammed2024@gmail.com"
-              className="px-8 py-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold flex items-center gap-2 transition-all shadow-xl shadow-cyan-500/20 text-base"
-            >
-              <Mail className="w-5 h-5" /> Email Me Directly
-            </a>
-            <button
-              onClick={copyEmailToClipboard}
-              className="px-6 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-medium flex items-center gap-2 transition-all text-base"
-            >
-              {copiedEmail ? (
-                <Check className="w-5 h-5 text-emerald-400" />
-              ) : (
-                <Copy className="w-5 h-5" />
-              )}
-              {copiedEmail ? "Email Copied!" : "Copy Email"}
-            </button>
-          </div>
-
-          <div className="flex items-center justify-center gap-6 text-slate-400">
-            <a
-              href="https://github.com/gihadmohammed"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-cyan-400 transition-colors flex items-center gap-2"
-            >
-              <GithubIcon className="w-5 h-5" /> GitHub
-            </a>
-            <a
-              href="https://linkedin.com/in/gihadmohammed"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-cyan-400 transition-colors flex items-center gap-2"
-            >
-              <LinkedinIcon className="w-5 h-5" /> LinkedIn
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="py-8 bg-[#05070b] border-t border-slate-900 text-center text-xs text-slate-500 font-mono">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>© {2026} Gihad Mohammed. All rights reserved.</div>
-          <div>Full Stack Software Engineer | Cairo, Egypt</div>
-        </div>
-      </footer>
-
-      {/* PROJECT MODAL */}
-      {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className="bg-[#0b0f17] border border-slate-800 rounded-2xl max-w-2xl w-full p-8 relative shadow-2xl animate-in fade-in zoom-in duration-200">
-            <button
-              onClick={() => setSelectedProject(null)}
-              className="absolute top-6 right-6 p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <span className="text-xs font-mono text-cyan-400 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 inline-block mb-4">
-              Project Case Study
-            </span>
-
-            <h3 className="text-2xl font-bold text-white mb-2">
-              {selectedProject.name}
-            </h3>
-            <p className="text-cyan-300 text-sm font-medium mb-6">
-              {selectedProject.tagline}
-            </p>
-
-            <div className="space-y-4 mb-6 text-sm text-slate-300">
-              <div>
-                <span className="font-semibold text-white block mb-1">
-                  Overview:
-                </span>
-                <p className="text-slate-400">{selectedProject.description}</p>
-              </div>
-              <div>
-                <span className="font-semibold text-white block mb-1">
-                  Problem Solved:
-                </span>
-                <p className="text-slate-400">
-                  {selectedProject.problemSolved}
-                </p>
-              </div>
-              <div className="p-4 rounded-xl bg-[#07090e] border border-slate-800">
-                <span className="font-semibold text-cyan-400 block mb-1">
-                  Key Engineering Achievement:
-                </span>
-                <p className="text-slate-300">{selectedProject.achievement}</p>
-              </div>
-              <div>
-                <span className="font-semibold text-white block mb-1">
-                  Architecture & Case Study Note:
-                </span>
-                <p className="text-slate-400">{selectedProject.caseStudy}</p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 mb-8">
-              {selectedProject.tech.map((t: string, idx: number) => (
-                <span
-                  key={idx}
-                  className="px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 text-xs font-mono border border-slate-800"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between pt-4 border-t border-slate-800">
-              {selectedProject.demo && selectedProject.demo !== "#" ? (
-                <a
-                  href={selectedProject.demo}
+                  href={LINKS.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/20"
+                  aria-label="GitHub Profile"
+                  className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white text-sm font-mono transition-colors"
                 >
-                  <Globe className="w-4 h-4" />
-                  Visit Live Website
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  GitHub ↗
                 </a>
-              ) : (
-                <div></div>
-              )}
+                <a
+                  href={LINKS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white text-sm font-mono transition-colors"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
 
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="px-5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition-all"
-              >
-                Close
-              </button>
+            {/* Technical Architecture Visual Card (Minimalist System Blueprint) */}
+            <div className="lg:col-span-4">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] p-6 font-mono text-xs space-y-4 shadow-sm">
+                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                  <span className="text-slate-500 dark:text-slate-400">system.profile.ts</span>
+                  <span className="text-emerald-600 dark:text-emerald-400">● Available</span>
+                </div>
+
+                <div className="space-y-2.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <div>
+                    <span className="text-slate-400">role:</span>{' '}
+                    <span className="text-slate-950 dark:text-white font-semibold">
+                      &quot;Full Stack Software Engineer&quot;
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400">experience:</span>{' '}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;3+ Years&quot;</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400">coreBackend:</span> [
+                    <div className="pl-4 text-slate-800 dark:text-slate-200">
+                      &quot;Node.js&quot;, &quot;NestJS&quot;, &quot;Express.js&quot;,
+                      <br />
+                      &quot;TypeScript&quot;, &quot;PostgreSQL&quot;, &quot;Redis&quot;
+                    </div>
+                    ]
+                  </div>
+                  <div>
+                    <span className="text-slate-400">realtime:</span> [
+                    <span className="text-slate-800 dark:text-slate-200">
+                      &quot;WebSockets&quot;, &quot;WebRTC&quot;
+                    </span>
+                    ]
+                  </div>
+                  <div>
+                    <span className="text-slate-400">frontend:</span> [
+                    <span className="text-slate-800 dark:text-slate-200">
+                      &quot;React.js&quot;, &quot;Next.js&quot;, &quot;Angular&quot;
+                    </span>
+                    ]
+                  </div>
+                  <div>
+                    <span className="text-slate-400">cloud:</span> [
+                    <span className="text-slate-800 dark:text-slate-200">
+                      &quot;AWS&quot;, &quot;GCP&quot;, &quot;Docker&quot;
+                    </span>
+                    ]
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
+
+        {/* ===================================================================
+            2. ABOUT ME
+        =================================================================== */}
+        <section
+          id="about"
+          className="border-t border-slate-200 dark:border-slate-800/80 py-20 bg-white dark:bg-[#0E1320]"
+        >
+          <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-10">
+            <div className="md:col-span-4">
+              <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                01 / Overview
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+                About Me
+              </h2>
+            </div>
+
+            <div className="md:col-span-8 space-y-5 text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p>
+                I&apos;m a Full Stack Software Engineer with 3+ years of experience building and delivering production-ready web, mobile, and AI-powered applications.
+              </p>
+              <p>
+                My primary technical specialization is <strong className="font-semibold text-slate-950 dark:text-white">Node.js backend development</strong>, with experience in NestJS, Express.js, TypeScript, API architecture, database optimization, and real-time systems.
+              </p>
+              <p>
+                I also build modern frontend applications using React and Next.js, and work with cloud infrastructure and AI-powered development workflows.
+              </p>
+              <p>
+                I focus on building scalable, maintainable software, solving real engineering problems, and delivering reliable products from architecture to deployment.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            3. TECHNICAL SKILLS (BACKEND EMPHASIZED)
+        =================================================================== */}
+        <section id="skills" className="border-t border-slate-200 dark:border-slate-800/80 py-20">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                02 / Stack &amp; Architecture
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+                Technical Skills
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {SKILL_CATEGORIES.map((category) => (
+                <div
+                  key={category.title}
+                  className={`rounded-xl p-6 sm:p-8 border transition-colors ${
+                    category.primary
+                      ? 'md:col-span-2 bg-white dark:bg-[#111726] border-emerald-500/40 dark:border-emerald-500/30'
+                      : 'bg-white dark:bg-[#111726] border-slate-200 dark:border-slate-800'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-950 dark:text-white">
+                      {category.title}
+                    </h3>
+                    {category.badge && (
+                      <span className="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-medium">
+                        {category.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mb-5">
+                    {category.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className={`font-mono text-xs sm:text-sm px-3 py-1.5 rounded-md border ${
+                          category.primary
+                            ? 'bg-slate-50 dark:bg-[#0B0F19] border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-medium'
+                            : 'bg-slate-50 dark:bg-[#0B0F19] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        }`}
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            4. PROFESSIONAL EXPERIENCE TIMELINE
+        =================================================================== */}
+        <section
+          id="experience"
+          className="border-t border-slate-200 dark:border-slate-800/80 py-20 bg-white dark:bg-[#0E1320]"
+        >
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                03 / Career History
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+                Professional Experience
+              </h2>
+            </div>
+
+            <div className="relative border-l border-slate-200 dark:border-slate-800 ml-3 space-y-12">
+              {EXPERIENCE.map((job) => (
+                <div key={`${job.company}-${job.role}`} className="relative pl-8 sm:pl-10">
+                  {/* Timeline Node */}
+                  <span className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-[#0E1320]" />
+
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-950 dark:text-white">
+                        {job.role}
+                      </h3>
+                      <p className="text-base font-medium text-emerald-600 dark:text-emerald-400">
+                        {job.company}{' '}
+                        <span className="text-slate-400 dark:text-slate-500 font-normal">
+                          • {job.type}
+                        </span>
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                      {job.period}
+                    </span>
+                  </div>
+
+                  <ul className="space-y-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 mb-4">
+                    {job.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span className="text-emerald-500 mt-1.5 text-xs">▸</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2">
+                    {job.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            5. FEATURED PROJECTS
+        =================================================================== */}
+        <section id="projects" className="border-t border-slate-200 dark:border-slate-800/80 py-20">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                04 / Selected Production Work
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+                Featured Projects
+              </h2>
+            </div>
+
+            <div className="grid lg:grid-cols-3 gap-8">
+              {PROJECTS.map((project) => (
+                <article
+                  key={project.title}
+                  className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] overflow-hidden flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
+                >
+                  <div>
+                    {/* Screenshot Container */}
+                    <div className="aspect-video bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 relative overflow-hidden flex items-center justify-center">
+                      <img
+                        src={project.screenshot}
+                        alt={`${project.title} application preview`}
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                        onError={(e) => {
+                          // Clean fallback if local asset path needs mapping
+                          (e.currentTarget as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                      <span className="font-mono text-xs text-slate-400 dark:text-slate-500">
+                        {project.title}
+                      </span>
+                    </div>
+
+                    <div className="p-6">
+                      <p className="font-mono text-xs text-emerald-600 dark:text-emerald-400 mb-1">
+                        {project.category}
+                      </p>
+                      <h3 className="text-xl font-bold text-slate-950 dark:text-white mb-3">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        {project.summary}
+                      </p>
+
+                      <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 mb-5">
+                        {project.highlights.map((point) => (
+                          <li key={point} className="flex items-start gap-2">
+                            <span className="text-emerald-500">•</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-2 space-y-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-4 text-xs font-mono">
+                      {project.links.live && (
+                        <a
+                          href={project.links.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 font-semibold"
+                        >
+                          Live App ↗
+                        </a>
+                      )}
+                      {project.links.googlePlay && (
+                        <a
+                          href={project.links.googlePlay}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
+                        >
+                          Google Play ↗
+                        </a>
+                      )}
+                      {project.links.appStore && (
+                        <a
+                          href={project.links.appStore}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
+                        >
+                          App Store ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            6. AI-FIRST ENGINEERING
+        =================================================================== */}
+        <section
+          id="ai-engineering"
+          className="border-t border-slate-200 dark:border-slate-800/80 py-20 bg-white dark:bg-[#0E1320]"
+        >
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-3xl mb-12">
+              <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                05 / Modern Development Velocity
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white mb-3">
+                AI-First Engineering
+              </h2>
+              <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Integrating agentic coding tools, CLI assistants, and local LLM runtimes into daily software architecture, automated testing, and code review workflows to ship reliable production systems faster.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {AI_TOOLS.map((tool) => (
+                <div
+                  key={tool.name}
+                  className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#111726]"
+                >
+                  <h3 className="font-mono text-sm font-semibold text-slate-950 dark:text-white mb-1.5">
+                    {tool.name}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {tool.role}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            7. ACHIEVEMENTS & EDUCATION
+        =================================================================== */}
+        <section id="education" className="border-t border-slate-200 dark:border-slate-800/80 py-20">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="mb-12">
+              <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                06 / Academic &amp; Competitive Foundation
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+                Achievements &amp; Education
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Education Card */}
+              <div className="p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+                <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  Education • Graduated June 2023
+                </span>
+                <h3 className="text-xl font-bold text-slate-950 dark:text-white mt-1">
+                  B.Sc. in Computer Science &amp; Artificial Intelligence
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-4">
+                  Helwan University — Cairo, Egypt
+                </p>
+                <div className="inline-flex items-center gap-3 font-mono text-xs px-3 py-1.5 rounded bg-slate-100 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
+                  <span>GPA: 3.93 / 4.0</span>
+                  <span>•</span>
+                  <span>Top 10 in Graduating Class</span>
+                </div>
+              </div>
+
+              {/* Competitive Programming & Mentorship Card */}
+              <div className="p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726]">
+                <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  Competitive Programming &amp; Leadership
+                </span>
+                <h3 className="text-xl font-bold text-slate-950 dark:text-white mt-1 mb-4">
+                  Algorithmic Problem Solving
+                </h3>
+                <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-emerald-500 mt-0.5">▸</span>
+                    <span>
+                      <strong>ICPC Egypt Qualification Round</strong> — Qualified 3 consecutive years (2021–2023)
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-emerald-500 mt-0.5">▸</span>
+                    <span>
+                      <strong>ACPC Girls</strong> (Africa &amp; Arab Collegiate Programming Contest) — 2021, 2022
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-emerald-500 mt-0.5">▸</span>
+                    <span>
+                      <strong>Problem Solving with C</strong> — Instructor, ACM Helwan University
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            8. CONTACT ME
+        =================================================================== */}
+        <section
+          id="contact"
+          className="border-t border-slate-200 dark:border-slate-800/80 py-20 bg-white dark:bg-[#0E1320]"
+        >
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111726] p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+              <div className="max-w-xl space-y-3">
+                <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+                  07 / Get In Touch
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+                  Let&apos;s build reliable, scalable software.
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                  Open to international Full Stack &amp; Node.js Software Engineering roles, remote opportunities, and technical consulting.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+                <a
+                  href={`mailto:${LINKS.email}`}
+                  className="px-6 py-3 rounded-lg bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+                >
+                  {LINKS.email}
+                </a>
+                <div className="flex items-center justify-center gap-3">
+                  <a
+                    href={LINKS.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-mono text-center text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500"
+                  >
+                    LinkedIn ↗
+                  </a>
+                  <a
+                    href={LINKS.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-mono text-center text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500"
+                  >
+                    GitHub ↗
+                  </a>
+                  <a
+                    href={LINKS.cvDownload}
+                    download
+                    className="flex-1 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-mono text-center text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500"
+                  >
+                    CV PDF ↓
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* =====================================================================
+          FOOTER
+      ===================================================================== */}
+      <footer className="border-t border-slate-200 dark:border-slate-800/80 py-8">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-mono">
+          <p>© {new Date().getFullYear()} Gihad Mohammed. Full Stack Software Engineer.</p>
+          <p>Cairo, Egypt • Node.js • TypeScript • React • Next.js</p>
         </div>
-      )}
+      </footer>
     </div>
   );
 }
